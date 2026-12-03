@@ -1,0 +1,12 @@
+# Local env
+.env
+
+# Airflow runtime directories (created by install/init)
+dags/
+logs/
+plugins/
+config/
+
+# Python
+__pycache__/
+*.pyc
