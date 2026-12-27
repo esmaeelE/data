@@ -5,7 +5,7 @@ This repository is a **local development sandbox** for composing a small data pl
 ## Components
 
 | Component | Role | Local setup | Status |
-|---|---|---:|---|
+| --- | --- | ---: | --- |
 | **Apache NiFi** | Flow-based ingestion, routing, transformation | `services/nifi` | Dev compose available |
 | **Apache Kafka** | Event streaming / durable buffer | `docs/kafka.md` (external reference) | Planned |
 | **Apache Airflow** | Workflow orchestration / scheduling | `services/airflow` | Dev compose available |

@@ -4,9 +4,9 @@ Remaining actionable improvements for this repository, prioritized.
 
 ## 1) Secrets & supply-chain cleanup (high)
 
-- **Sanitize NiFi baseline**: Rebuild `services/nifi/conf.tar.gz` from a clean baseline (remove committed dev `keystore.p12`/`truststore.p12`, users/auth artifacts as appropriate) and document a “generate dev certs/config” script. The current tarball still carries dev secrets.
+- **Sanitize NiFi baseline**: Done — `services/nifi/conf.tar.gz` was rebuilt with freshly generated dev `keystore.p12`/`truststore.p12` (password `CHANGE_ME`, matching the redacted `nifi.properties`), and stray empty repository directories plus a `.swp` file were dropped. Still open: document a “generate dev certs/config” script.
 - **Secret scanning**: Add a secret scanner in CI/pre-commit (e.g., `gitleaks` or `detect-secrets`) to prevent reintroducing credentials.
-- **History note**: If this repository was/is shared publicly, treat previously committed secrets as compromised and rotate/regenerate them.
+- **History rewrite**: Done — both commits were rewritten to swap in the sanitized tarball and the redacted `NiFi/nifi.properties`, `airflow/.env` was dropped, and `main` was force-pushed. Caveat: the repo is public, so GitHub may keep unreachable objects until its GC and any earlier clone still holds the old files — treat the old keystores/passwords as exposed and rotate anything reused outside this sandbox.
 
 ## 2) Image pinning & reproducibility (high)
 
@@ -23,7 +23,7 @@ Remaining actionable improvements for this repository, prioritized.
 ## 4) Data persistence & backup (medium)
 
 - **Backup/restore**: Document and script backup/restore for Airflow Postgres volume and NiFi flow/config/state. Consider `scripts/` plus `make backup-*` / `make restore-*` targets.
-- **NiFi volumes**: Clarify volume strategy. Currently only `conf/` is mounted; flowfile/content/provenance repositories are ephemeral inside the container unless additional volumes are configured.
+- **NiFi volumes**: Clarify volume strategy. Only `conf/` is mounted; flowfile/content/provenance/state repositories live at `NIFI_HOME/...` (outside the mount) in image-declared anonymous volumes, so flow data is ephemeral and `make down-nifi` (`down -v`) reclaims it. Add named volumes if persistence is wanted.
 
 ## 5) Integration roadmap (medium)
 

@@ -10,17 +10,20 @@ help: ## Show available targets
 up-airflow: ## Start Airflow stack (dev)
 	cd services/airflow && $(COMPOSE) up -d
 
+# down-nifi uses -v because NiFi's flow/state data sits in image-declared anonymous
+# volumes (no named volumes), which plain `down` orphans but never reclaims.
+# Do NOT add -v to down-airflow: postgres-db-volume holds the metadata DB.
 down-airflow: ## Stop Airflow stack
 	cd services/airflow && $(COMPOSE) down
 
 logs-airflow: ## Tail Airflow logs
 	cd services/airflow && $(COMPOSE) logs -f --tail=200
 
-up-nifi: ## Start NiFi stack (dev; extract conf first if needed)
-	cd services/nifi && $(COMPOSE) up -d
+up-nifi: ## Start NiFi stack (dev; extracts conf.tar.gz if conf/ is missing)
+	cd services/nifi && { test -f conf/nifi.properties || tar xzf conf.tar.gz; } && $(COMPOSE) up -d
 
-down-nifi: ## Stop NiFi stack
-	cd services/nifi && $(COMPOSE) down
+down-nifi: ## Stop NiFi stack (with -v: reclaims anonymous volumes; NiFi has no named volumes)
+	cd services/nifi && $(COMPOSE) down -v
 
 logs-nifi: ## Tail NiFi logs
 	cd services/nifi && $(COMPOSE) logs -f --tail=200

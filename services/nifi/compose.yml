@@ -1,7 +1,16 @@
 services:
   nifi:
     image: apache/nifi:latest
+    container_name: nifi
+    restart: always
     ports:
       - "${NIFI_WEB_PORT:-8080}:8080"
     volumes:
       - ./conf:/opt/nifi/nifi-current/conf/
+    healthcheck:
+      # no --fail: any HTTP response (incl. 401 with auth enabled) proves the web server is up
+      test: ["CMD-SHELL", "curl -s -m 5 -o /dev/null http://localhost:8080/"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s

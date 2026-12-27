@@ -38,17 +38,24 @@ This repository is intentionally simple and **not production-ready**.
 ├── services/
 │   ├── airflow/              # Apache Airflow (CeleryExecutor)
 │   │   ├── .env.example
+│   │   ├── README.md
 │   │   ├── docker-compose.yaml
 │   │   ├── install.sh
 │   │   └── ...
 │   └── nifi/                 # Apache NiFi (HTTP, dev)
 │       ├── .env.example
+│       ├── README.md
 │       ├── compose.yml
 │       ├── conf.tar.gz
 │       └── reference/
 │           └── nifi.properties
 ├── .editorconfig
+├── .gitignore
+├── .markdownlint-cli2.jsonc  # markdownlint-cli2 (extends .markdownlint.json)
+├── .markdownlint.json        # markdownlint rules
 ├── .pre-commit-config.yaml
+├── .yamllint.yml
+├── LICENSE
 ├── Makefile
 └── README.md
 ```
@@ -58,7 +65,7 @@ This repository is intentionally simple and **not production-ready**.
 ## Services
 
 | Service | Path | Default UI | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | **Apache Airflow** | `services/airflow` | [localhost:8080](http://localhost:8080) | Airflow 3.0.0, CeleryExecutor, Postgres, Redis |
 | **Apache NiFi** | `services/nifi` | [localhost:8080](http://localhost:8080) | Dev-only HTTP setup, configurable via `NIFI_WEB_PORT` |
 | **Apache Kafka** | `docs/kafka.md` | — | Planned / external reference only |
@@ -71,7 +78,7 @@ This repository is intentionally simple and **not production-ready**.
 Local Airflow stack based on the official Docker Compose pattern.
 
 - **Stack:** Airflow 3.0.0 + PostgreSQL + Redis (CeleryExecutor)
-- **Default UI/API:** http://localhost:8080
+- **Default UI/API:** `http://localhost:8080`
 - **Default dev credentials:** `airflow` / `airflow` (created during init)
 
 <details>
@@ -118,7 +125,7 @@ docker compose down -v
 Local NiFi setup using Docker Compose (HTTP, dev mode).
 
 - **Image:** `apache/nifi:latest`
-- **Default UI:** http://localhost:8080 (configurable)
+- **Default UI:** `http://localhost:8080` (configurable)
 - **Config:** extracted from `conf.tar.gz` into `./conf`
 
 <details>
@@ -134,6 +141,7 @@ docker compose up -d
 </details>
 
 > [!NOTE]
+>
 > - `reference/nifi.properties` is a **redacted reference copy** only; runtime config comes from the extracted `conf/`.
 > - The extracted `conf/` directory is ignored by `.gitignore`.
 > - For reference links, see [`docs/nifi-links.md`](./docs/nifi-links.md).
@@ -163,7 +171,7 @@ make lint
 Quality tooling:
 
 | Tool | Purpose |
-|---|---|
+| --- | --- |
 | `.editorconfig` | Consistent editor defaults |
 | `.pre-commit-config.yaml` | Local pre-commit hooks |
 | `.yamllint.yml` | YAML lint rules |

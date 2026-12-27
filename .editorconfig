@@ -15,4 +15,4 @@ indent_style = tab
 trim_trailing_whitespace = false
 
 [*.sh]
-indent_size = 2
+indent_size = 4
